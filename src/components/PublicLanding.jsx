@@ -28,10 +28,10 @@ import {
 } from '../data/landing'
 
 const serviceIcons = [Factory, Settings2, Blocks, Anvil, Wrench, Forklift]
-const companyEmail = 'Rafiquefabrication@gmail.com'
+const companyEmails = ['Rafiquefabrication@gmail.com', 'rafiquefabricationpvlt@gmail.com']
 
 function gmailComposeUrl(subject, body = '') {
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(companyEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(companyEmails.join(','))}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 function PageLoader({ onComplete }) {
@@ -540,7 +540,9 @@ function Contact() {
             <a className="site-button site-button-primary" href={gmailComposeUrl('Project inquiry')} target="_blank" rel="noopener noreferrer">
               Email RAFIQUE in Gmail <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <span>{companyEmail}</span>
+            <span className="site-contact-email-list">
+              {companyEmails.map((email) => <a key={email} href={`mailto:${email}`}>{email}</a>)}
+            </span>
           </div>
         </div>
       </div>
@@ -608,7 +610,7 @@ function Footer() {
           </button>
           {copiedNumber === '068-5708582' && <span className="site-footer-copy-status" role="status" aria-live="polite">Phone number copied.</span>}
           {copiedNumber === 'error:068-5708582' && <span className="site-footer-copy-status" role="status" aria-live="polite">Could not copy number. Please select and copy it.</span>}
-          <a href={gmailComposeUrl('Project inquiry')} target="_blank" rel="noopener noreferrer">Rafiquefabrication@gmail.com</a>
+          {companyEmails.map((email) => <a key={email} href={`mailto:${email}`}>{email}</a>)}
         </div>
       </div>
       <div className="site-container site-footer-bottom">

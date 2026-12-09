@@ -356,7 +356,9 @@ body.site-loading { overflow: hidden; }
 .site-contact-email-card h3 { max-width: 390px; margin: 12px 0 8px; color: var(--site-ink); font-size: clamp(23px, 2.8vw, 32px); letter-spacing: -.04em; line-height: 1.15; }
 .site-contact-email-card > p:not(.site-office-label) { max-width: 400px; margin: 0 0 22px; color: var(--site-slate); font-size: 13px; line-height: 1.75; }
 .site-contact-email-card .site-button { margin-bottom: 13px; }
-.site-contact-email-card > span { color: var(--site-slate); font-size: 10px; }
+.site-contact-email-list { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.site-contact-email-list a { color: var(--site-slate); font-size: 10px; overflow-wrap: anywhere; }
+.site-contact-email-list a:hover { color: var(--site-blue-deep); }
 
 .site-footer { background: var(--site-blue-deep); color: var(--site-paper); }
 .site-footer-main { display: grid; grid-template-columns: 1.3fr .7fr .9fr 1fr; gap: 24px; align-items: start; padding: 34px 0 22px; }
