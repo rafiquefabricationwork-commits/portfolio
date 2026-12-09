@@ -473,7 +473,6 @@ function Leadership() {
     <article className={`site-leader-card${className ? ` ${className}` : ''}`} key={person.name} data-reveal="up" data-reveal-delay={index}>
       <div className="site-leader-photo">
         <img src={person.image} alt={person.alt} width={person.width} height={person.height} loading="lazy" decoding="async" />
-        <ImageWatermark />
       </div>
       <div className="site-leader-copy"><h3>{person.name}</h3><p>{person.role}</p></div>
     </article>
