@@ -539,7 +539,6 @@ function Contact() {
             <a className="site-button site-button-primary" href={gmailComposeUrl('Project inquiry')} target="_blank" rel="noopener noreferrer">
               Email RAFIQUE in Gmail <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="site-contact-email-address" href={`mailto:${companyEmail}`}>{companyEmail}</a>
           </div>
         </div>
       </div>
