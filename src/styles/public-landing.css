@@ -224,6 +224,9 @@ body.site-loading { overflow: hidden; }
 .site-hero-location { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 43px 0 0; color: #727d86; font-size: 9px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
 .site-hero-location span { width: 3px; height: 3px; border-radius: 50%; background: var(--site-blue); }
 .site-hero-visual { position: relative; min-height: 510px; margin: 0; overflow: hidden; background: #24485d; }
+.image-watermark { position: absolute; z-index: 6; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 24px); padding: 6px 8px; background: rgba(15,26,34,.72); color: rgba(255,255,255,.92); font-size: 8px; font-weight: 700; letter-spacing: .075em; line-height: 1; pointer-events: none; user-select: none; }
+.image-watermark svg { flex: 0 0 auto; color: #a9d8f4; }
+.site-hero-visual > .image-watermark { bottom: 10px; }
 .site-hero-visual::before { position: absolute; z-index: 4; top: 0; left: 0; width: 58px; height: 4px; background: var(--site-hero-metal); content: ""; }
 .site-hero-visual::after { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(14,27,36,.02) 27%, rgba(14,27,36,.16) 52%, rgba(14,27,36,.83) 100%); content: ""; }
 .site-hero-slide-image { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
@@ -333,7 +336,7 @@ body.site-loading { overflow: hidden; }
 .site-tree-connector span { display: none; }
 .site-leadership-support { width: min(100%, 540px); display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: space-between; gap: 28px; }
 .site-leader-card { min-width: 0; }
-.site-leader-photo { aspect-ratio: 4 / 4.4; max-height: 245px; overflow: hidden; background: var(--site-mist); }
+.site-leader-photo { position: relative; aspect-ratio: 4 / 4.4; max-height: 245px; overflow: hidden; background: var(--site-mist); }
 .site-leader-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; transition: transform .48s cubic-bezier(.16,1,.3,1), filter .3s ease; }
 .site-leader-card:hover .site-leader-photo img { transform: scale(1.035); filter: saturate(1.04); }
 .site-leader-copy { padding-top: 16px; }

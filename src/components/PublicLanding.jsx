@@ -17,6 +17,7 @@ import {
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { FeaturedProjects } from './ProjectPortfolio'
+import ImageWatermark from './ImageWatermark'
 import { heroSlides } from '../data/heroSlides'
 import {
   landingLogo,
@@ -285,6 +286,7 @@ function Hero() {
             fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
             decoding="async"
           />
+          <ImageWatermark />
           <div className="site-hero-visual-panel">
             <div className="site-hero-slide-copy" aria-live="polite" aria-atomic="true">
               {outgoingSlide !== null && (
@@ -471,6 +473,7 @@ function Leadership() {
     <article className={`site-leader-card${className ? ` ${className}` : ''}`} key={person.name} data-reveal="up" data-reveal-delay={index}>
       <div className="site-leader-photo">
         <img src={person.image} alt={person.alt} width={person.width} height={person.height} loading="lazy" decoding="async" />
+        <ImageWatermark />
       </div>
       <div className="site-leader-copy"><h3>{person.name}</h3><p>{person.role}</p></div>
     </article>

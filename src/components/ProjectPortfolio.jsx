@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Expand, Image as ImageIcon, Menu, X } from 'lucide-react'
 import { projects } from '../data/projects'
 import { landingLogo } from '../data/landing'
+import ImageWatermark from './ImageWatermark'
 import './projects.css'
 
 export function ProjectCard({ project, index = 0, onOpen, compact = false }) {
@@ -29,6 +30,7 @@ export function ProjectCard({ project, index = 0, onOpen, compact = false }) {
     <button className={`portfolio-card${compact ? ' portfolio-card-compact' : ''}`} type="button" onClick={() => onOpen(project)} aria-label={`Open ${project.title}, ${photoCount} ${photoCount === 1 ? 'photo' : 'photos'}`} data-reveal="up" style={{ '--card-reveal-delay': `${Math.min(index, 6) * 60}ms` }}>
       <span className={`portfolio-card-image${loaded ? ' is-loaded' : ''}${failed ? ' is-failed' : ''}`}>
         {!failed && <img ref={imageRef} src={cover.src} alt={cover.alt} width={cover.width || 1600} height={cover.height || 1200} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" style={{ objectPosition: project.coverPosition || 'center' }} onLoad={setVisible} onError={setVisible} />}
+        {!failed && <ImageWatermark />}
         {failed && <span className="portfolio-image-fallback"><ImageIcon size={24} aria-hidden="true" /><span>Project photograph unavailable</span></span>}
         {!loaded && !failed && <span className="portfolio-image-skeleton" aria-hidden="true" />}
         <span className="portfolio-card-scrim" aria-hidden="true" />
@@ -70,6 +72,7 @@ function ProjectImage({ image, imageIndex, imageCount, onPrevious, onNext, onExp
   return <div className={`portfolio-gallery-stage${lightbox ? ' is-lightbox-stage' : ''}${loaded ? ' is-loaded' : ''}`} data-orientation={orientation} onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd}>
     {image?.src && <img className="portfolio-gallery-backdrop-image" src={image.src} alt="" aria-hidden="true" />}
     {!failed && <img ref={imageRef} className="portfolio-gallery-image" src={image.src} alt={image.alt} width={image.width || 1600} height={image.height || 1200} decoding="async" onLoad={handleLoad} onError={() => { setFailed(true); setLoaded(true); setOrientation('unknown'); onOrientationChange?.('unknown') }} onClick={onExpand} />}
+    {!failed && <ImageWatermark />}
     {!loaded && !failed && <span className="portfolio-gallery-skeleton" aria-hidden="true" />}
     {failed && <span className="portfolio-gallery-fallback"><ImageIcon size={30} aria-hidden="true" /><span>Project photograph unavailable</span></span>}
     <button className="portfolio-gallery-expand" type="button" onClick={onExpand} aria-label={lightbox ? 'Close fullscreen viewer' : 'View photograph fullscreen'}>{lightbox ? <X size={21} /> : <Expand size={19} />}</button>
@@ -208,7 +211,10 @@ export function ProjectDetailModal({ project, projectList = projects, onClose, o
           <ProjectImage key={image.src} image={image} imageIndex={imageIndex} imageCount={project.images.length} onPrevious={previous} onNext={next} onExpand={() => setLightboxOpen(true)} onSwipeStart={startSwipe} onSwipeEnd={endSwipe} onOrientationChange={(value) => setLoadedOrientation({ src: image.src, value })} />
           {project.images.length > 1 && <div className="portfolio-thumbnails" aria-label="Choose a project photograph">
             {project.images.map((photo, index) => <button ref={(element) => { thumbnailRefs.current[index] = element }} className={index === imageIndex ? 'is-active' : ''} type="button" key={photo.src} onClick={() => setImageIndex(index)} aria-label={`Show photograph ${index + 1}: ${photo.alt}`} aria-current={index === imageIndex ? 'true' : undefined}>
-              <img src={photo.src} alt="" width="94" height="62" loading="eager" decoding="async" />
+              <span className="portfolio-thumbnail-image">
+                <img src={photo.src} alt="" width="94" height="62" loading="eager" decoding="async" />
+                <ImageWatermark compact />
+              </span>
             </button>)}
           </div>}
         </div>
@@ -222,8 +228,8 @@ export function ProjectDetailModal({ project, projectList = projects, onClose, o
           </dl>
           <a className="portfolio-discuss-link" href="/#contact">Discuss a similar project <ArrowUpRight size={15} aria-hidden="true" /></a>
           {projectList.length > 1 && <nav className="portfolio-modal-project-nav" aria-label="Navigate projects">
-            <button type="button" onClick={() => chooseProject(previousProject)}><ArrowLeft size={15} />{previousProject.coverImage?.src && <img src={previousProject.coverImage.src} alt="" width="42" height="30" />}<span><small>Previous project</small>{previousProject.title}</span></button>
-            <button type="button" onClick={() => chooseProject(nextProject)}><span><small>Next project</small>{nextProject.title}</span>{nextProject.coverImage?.src && <img src={nextProject.coverImage.src} alt="" width="42" height="30" />}<ArrowRight size={15} /></button>
+            <button type="button" onClick={() => chooseProject(previousProject)}><ArrowLeft size={15} />{previousProject.coverImage?.src && <span className="portfolio-nav-preview"><img src={previousProject.coverImage.src} alt="" width="42" height="30" /><ImageWatermark compact /></span>}<span><small>Previous project</small>{previousProject.title}</span></button>
+            <button type="button" onClick={() => chooseProject(nextProject)}><span><small>Next project</small>{nextProject.title}</span>{nextProject.coverImage?.src && <span className="portfolio-nav-preview"><img src={nextProject.coverImage.src} alt="" width="42" height="30" /><ImageWatermark compact /></span>}<ArrowRight size={15} /></button>
           </nav>}
         </aside>
       </div>

@@ -65,6 +65,18 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const preventImageSave = (event) => {
+      if (event.target instanceof HTMLImageElement) event.preventDefault()
+    }
+    document.addEventListener('contextmenu', preventImageSave)
+    document.addEventListener('dragstart', preventImageSave)
+    return () => {
+      document.removeEventListener('contextmenu', preventImageSave)
+      document.removeEventListener('dragstart', preventImageSave)
+    }
+  }, [])
+
   return (
     <BrowserRouter>
       <Routes>
